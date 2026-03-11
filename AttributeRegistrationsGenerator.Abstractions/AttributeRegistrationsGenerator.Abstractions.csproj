@@ -4,12 +4,12 @@
         <TargetFramework>netstandard2.0</TargetFramework>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
-        <PackageId>FactoryGenerator.Abstractions</PackageId>
-        <Version>0.0.241</Version>
+        <PackageId>AttributeRegistrationsGenerator.Abstractions</PackageId>
+        <Version>0.0.1</Version>
         <Authors>Ilia Mazurenko</Authors>
         <Company>Empty</Company>
-        <Product>FactoryGenerator.Abstractions</Product>
-        <PackageProjectUrl>https://github.com/ivmazurenko/factory-generator</PackageProjectUrl>
+        <Product>AttributeRegistrationsGenerator.Abstractions</Product>
+        <PackageProjectUrl>https://github.com/ivmazurenko/attribute-registrations-generator</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
 

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace FactoryGenerator.Microsoft.Extensions.DependencyInjection;
+namespace AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection;
 
 public static class StringExtensions
 {

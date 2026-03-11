@@ -6,9 +6,18 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="FactoryGenerator.Abstractions" Version="0.0.241"/>
-        <PackageReference Include="FactoryGenerator.Microsoft.Extensions.DependencyInjection" Version="0.0.241"/>
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AttributeRegistrationsGenerator.Abstractions\AttributeRegistrationsGenerator.Abstractions.csproj"/>
+        <ProjectReference Include="..\AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection\AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection.csproj"
+
+                          OutputItemType="Analyzer"
+                          ReferenceOutputAssembly="false"
+        />
+        <!-- это добавил для отладки-->
+
     </ItemGroup>
 
 </Project>

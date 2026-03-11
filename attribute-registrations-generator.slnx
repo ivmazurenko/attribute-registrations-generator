@@ -1,0 +1,8 @@
+<Solution>
+    <Project Path="AttributeRegistrationsGenerator.Abstractions\AttributeRegistrationsGenerator.Abstractions.csproj"
+             Type="Classic C#"/>
+    <Project
+            Path="AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection\AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection.csproj"
+            Type="Classic C#"/>
+    <Project Path="Samples\Samples.csproj" Type="Classic C#"/>
+</Solution>
