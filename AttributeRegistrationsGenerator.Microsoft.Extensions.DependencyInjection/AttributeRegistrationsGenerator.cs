@@ -39,10 +39,7 @@ public class AttributeRegistrationsGenerator : IIncrementalGenerator
 
             var models = classSymbol.GetAttributes()
                 .Where(a => a.AttributeClass != null)
-                .Select(attributeData => new Model(
-                    classSymbol.Name,
-                    classSymbol.ContainingNamespace.ToDisplayString()
-                )).ToArray();
+                .Select(attributeData => new Model(attributeData, classSymbol)).ToArray();
 
             allModels.AddRange(models);
         }
@@ -80,11 +77,28 @@ public class AttributeRegistrationsGenerator : IIncrementalGenerator
 
     private static string GetRegistrationsCodeOrEmpty(List<Model> models)
     {
-        if (models.Count == 0)
+        var filteredModels = models.Where(m => m.ShouldGenerate).ToList();
+
+        if (filteredModels.Count == 0)
             return "// No attribute registrations found";
 
-        return models.Select(m =>
-            $$"""self.AddTransient<{{m.NamespaceName}}.{{m.ClassName}}>();"""
-        ).JoinToString("\n        ");
+        var sb = new StringBuilder();
+        var first = true;
+
+        foreach (var model in filteredModels)
+        {
+            if (!first)
+                sb.Append("\n        ");
+
+            sb.Append("self.Add");
+            sb.Append(model.Kind.ToString());
+            sb.Append("<");
+            sb.Append(model.FullTypeName);
+            sb.Append(">();");
+
+            first = false;
+        }
+
+        return sb.ToString();
     }
 }

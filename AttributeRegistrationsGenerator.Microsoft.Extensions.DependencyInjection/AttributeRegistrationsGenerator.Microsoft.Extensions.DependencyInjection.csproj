@@ -5,7 +5,7 @@
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
         <PackageId>AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection</PackageId>
-        <Version>0.0.1</Version>
+        <Version>0.0.100</Version>
         <Authors>Ilia Mazurenko</Authors>
         <Company>Empty</Company>
         <Product>AttributeRegistrationsGenerator.Microsoft.Extensions.DependencyInjection</Product>

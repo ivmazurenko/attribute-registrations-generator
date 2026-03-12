@@ -9,6 +9,12 @@ public static class TypeDeclarationSyntaxExtensions
     {
         return typeDeclarationSyntax.AttributeLists
             .SelectMany(al => al.Attributes)
-            .Any(attr => attr.Name.ToString().Contains("RegisterTransient"));
+            .Any(attr =>
+            {
+                var s = attr.Name.ToString();
+                return s.Contains(Constants.RegisterTransient) ||
+                       s.Contains(Constants.RegisterScoped) ||
+                       s.Contains(Constants.RegisterSingle);
+            });
     }
 }
